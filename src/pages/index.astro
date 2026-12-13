@@ -5,6 +5,7 @@ import { SITE } from "@consts";
 
 <Layout title={SITE.TITLE} description={SITE.DESCRIPTION}>
   <h1>About me</h1>
+  <img class="portrait" src="/gunadi.webp" width="540" height="720" alt="Portrait of Gunadi Gani" />
   <p class="statement">
     I am currently an Undergraduate Research Fellow working on
     streaming algorithms with <a href="https://sepehr.assadi.info/"
@@ -17,3 +18,24 @@ import { SITE } from "@consts";
     virtual machine. I am also an IOI medalist.
   </p>
 </Layout>
+
+<style>
+  .portrait {
+    float: right;
+    width: 28%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 45%;
+    height: auto;
+    margin: 0 0 1rem 1.75rem;
+  }
+
+  @media (max-width: 36rem) {
+    .portrait {
+      float: none;
+      display: block;
+      width: 9rem;
+      margin: 0 0 1.25rem;
+    }
+  }
+</style>
