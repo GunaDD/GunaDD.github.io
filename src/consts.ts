@@ -8,10 +8,6 @@ import type { Site, Socials } from "@types";
 export const SITE: Site = {
   TITLE: "Gunadi Gani",
   DESCRIPTION: "Gunadi Gani's website",
-  // Top-right of every page, opposite the name.
-  AFFILIATION: "University of Waterloo",
-  // Bottom-right of every page, in the "Happy to chat" line.
-  DISCORD: "gunadi",
   EMAIL: "ggani@uwaterloo.ca",
 };
 

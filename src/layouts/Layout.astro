@@ -8,6 +8,11 @@ type Props = {
 };
 
 const { title, description } = Astro.props;
+const pages = [
+  { label: "About", href: "/" },
+  { label: "Writings", href: "/writings/" },
+  { label: "Résumé", href: "/resume/" },
+];
 ---
 
 <!doctype html>
@@ -17,22 +22,22 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <header>
-      <h1><a href="/">{SITE.TITLE}</a></h1>
-      <span>{SITE.AFFILIATION}</span>
+      <div class="masthead">
+        <a href="/">{SITE.TITLE}</a>
+        <img src="/oak.jpg" alt="" width="540" height="360" />
+      </div>
+      <nav aria-label="Main navigation">
+        {pages.map(({ href, label }) => (
+          <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{label}</a>
+        ))}
+      </nav>
     </header>
-
-    <main>
-      <slot />
-    </main>
-
-    {/*
-      The nav is kept on one line on purpose: Astro emits a text node
-      for each newline inside the map, which would show up as stray
-      whitespace between the links.
-    */}
+    <main><slot /></main>
     <footer>
-      <nav>{SOCIALS.map(social => (<a href={social.HREF}>{social.NAME}</a>))}</nav>
-      <span>Happy to chat on my Discord @{SITE.DISCORD} or email at {SITE.EMAIL}</span>
+      <nav aria-label="Contact links">
+        <a href={`mailto:${SITE.EMAIL}`}>Email</a>
+        {SOCIALS.map(({ HREF, NAME }) => <a href={HREF}>{NAME}</a>)}
+      </nav>
     </footer>
   </body>
 </html>
