@@ -1,11 +1,12 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import portrait from "../assets/gunadi.webp";
 import { SITE } from "@consts";
 ---
 
 <Layout title={SITE.TITLE} description={SITE.DESCRIPTION}>
   <h1>About me</h1>
-  <img class="portrait" src="/gunadi.webp" width="540" height="720" alt="Portrait of Gunadi Gani" />
+  <img class="portrait" src={portrait.src} width={portrait.width} height={portrait.height} alt="Portrait of Gunadi Gani" />
   <p class="statement">
     I am currently an Undergraduate Research Fellow working on
     streaming algorithms with <a href="https://sepehr.assadi.info/"
